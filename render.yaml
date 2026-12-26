@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: agentam-project
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: LLM_PROVIDER
+        value: freemodel
+      - key: OPENAI_COMPAT_BASE_URL
+        value: https://freemodel.in/v1
+      - key: OPENAI_COMPAT_MODEL
+        value: deepseek-v4.1-flash-1017
+      - key: OPENAI_COMPAT_MODELS
+        value: deepseek-v4.1-flash-1017,claude-haiku-5.5,gpt-6.2-astra
+      - key: OPENAI_COMPAT_API_KEY
+        sync: false

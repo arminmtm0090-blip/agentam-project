@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود | استودیو هوشمند ایجنت‌های دانشگاهی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #05050a;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    /* انیمیشن امواج نوری رنگین‌کمانی در پس‌زمینه مشابه طرح مرجع */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.65;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .orb-1 { width: 420px; height: 420px; top: -80px; right: -60px; background: radial-gradient(circle, #7c3aed, #2563eb, transparent); }
+    .orb-2 { width: 460px; height: 460px; bottom: -110px; left: -80px; background: radial-gradient(circle, #ec4899, #f59e0b, transparent); animation-delay: -4s; }
+    .orb-3 { width: 340px; height: 340px; top: 35%; left: 30%; background: radial-gradient(circle, #06b6d4, #8b5cf6, transparent); animation-delay: -7s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.12); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    .login-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(20, 18, 35, 0.55));
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: all 0.25s ease;
+    }
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(192, 132, 252, 0.85);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.28);
+    }
+    .glass-btn {
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(168,85,247,0.28));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: all 0.3s ease;
+    }
+    .glass-btn:hover {
+      background: linear-gradient(135deg, rgba(168,85,247,0.55), rgba(99,102,241,0.55));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 text-white">
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+  <div class="aurora-orb orb-3"></div>
+
+  <div class="login-glass w-full max-w-md rounded-[30px] p-8 md:p-10 relative z-10">
+    <div class="mb-8">
+      <h1 id="formTitle" class="text-4xl font-extrabold tracking-tight text-white">ورود</h1>
+      <p id="formSubtitle" class="text-sm text-white/75 mt-2">خوش آمدید! وارد استودیو هوشمند ایجنت‌های دانشگاهی شوید</p>
+    </div>
+
+    <form id="authForm" class="space-y-4">
+      <div id="fullNameWrap" class="hidden relative">
+        <input type="text" name="full_name" id="fullNameInput" placeholder="نام و نام خانوادگی"
+          class="glass-input w-full rounded-2xl py-3.5 pr-4 pl-11 text-sm text-white placeholder-white/55 focus:outline-none" />
+        <svg class="w-5 h-5 text-white/70 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z"/>
+        </svg>
+      </div>
+
+      <div class="relative">
+        <input type="text" name="username" required placeholder="نام کاربری (مثلاً: admin)"
+          class="glass-input w-full rounded-2xl py-3.5 pr-4 pl-11 text-sm text-white placeholder-white/55 focus:outline-none" />
+        <svg class="w-5 h-5 text-white/70 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0"/>
+        </svg>
+      </div>
+
+      <div class="relative">
+        <input type="password" name="password" id="passwordInput" required placeholder="رمز عبور (پیش‌فرض: 1234)"
+          class="glass-input w-full rounded-2xl py-3.5 pr-4 pl-11 text-sm text-white placeholder-white/55 focus:outline-none" />
+        <button type="button" onclick="togglePass()" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/70 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-white/75 pt-1">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" checked class="accent-purple-500 rounded" />
+          مرا به خاطر بسپار
+        </label>
+        <span class="text-white/50">حساب پیش‌فرض: admin / 1234</span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="glass-btn w-full rounded-2xl py-3.5 text-sm font-bold text-white mt-4">
+        ورود به داشبورد
+      </button>
+    </form>
+
+    <div id="authError" class="hidden mt-4 p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs text-center"></div>
+
+    <div class="mt-6 text-center text-xs text-white/75">
+      <span id="switchText">حساب کاربری ندارید؟</span>
+      <button type="button" onclick="toggleMode()" id="switchBtn" class="font-bold text-purple-300 hover:text-white mr-1 underline">
+        ثبت‌نام کنید
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let isSignup = false;
+    function togglePass() {
+      const inp = document.getElementById('passwordInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+    function toggleMode() {
+      isSignup = !isSignup;
+      document.getElementById('fullNameWrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('formTitle').textContent = isSignup ? 'ثبت‌نام' : 'ورود';
+      document.getElementById('formSubtitle').textContent = isSignup
+        ? 'حساب کاربری جدید خود را در چند ثانیه بسازید'
+        : 'خوش آمدید! وارد استودیو هوشمند ایجنت‌های دانشگاهی شوید';
+      document.getElementById('submitBtn').textContent = isSignup ? 'ایجاد حساب و ورود' : 'ورود به داشبورد';
+      document.getElementById('switchText').textContent = isSignup ? 'قبلاً ثبت‌نام کرده‌اید؟' : 'حساب کاربری ندارید؟';
+      document.getElementById('switchBtn').textContent = isSignup ? 'وارد شوید' : 'ثبت‌نام کنید';
+      document.getElementById('authError').classList.add('hidden');
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('authError');
+      errBox.classList.add('hidden');
+      const formData = new FormData(e.target);
+      const url = isSignup ? '/api/auth/signup' : '/api/auth/login';
+      try {
+        const res = await fetch(url, { method: 'POST', body: formData });
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.detail || 'خطا در احراز هویت');
+        window.location.href = '/';
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
